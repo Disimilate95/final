@@ -1,0 +1,110 @@
+[
+  {
+    "id": 101,
+    "name": "NVIDIA GeForce RTX 4080 Super 16GB",
+    "category": "Видеокарты",
+    "brand": "NVIDIA",
+    "priceKgs": 108000,
+    "image": "/media/images/component_gpu_rtx_1797838182905.jpg",
+    "inStock": true,
+    "warranty": "36 мес.",
+    "specLine": "16GB GDDR6X · 256-bit · 3 вентилятора",
+    "description": "Флагманская видеокарта для 4K-гейминга, монтажа 8K-видео и ускорения локального рендеринга в Blender."
+  },
+  {
+    "id": 102,
+    "name": "NVIDIA GeForce RTX 4060 Ti 16GB",
+    "category": "Видеокарты",
+    "brand": "ASUS",
+    "priceKgs": 46500,
+    "image": "/media/images/comp_gpu_rtx4060ti_1797838753643.jpg",
+    "inStock": true,
+    "warranty": "24 мес.",
+    "specLine": "16GB GDDR6 · 128-bit · PCIe 4.0",
+    "description": "Оптимальное решение для 1080p/1440p и работы с графикой с низким энергопотреблением 165 Вт."
+  },
+  {
+    "id": 103,
+    "name": "AMD Ryzen 7 7800X3D",
+    "category": "Процессоры",
+    "brand": "AMD",
+    "priceKgs": 38900,
+    "image": "/media/images/comp_cpu_ryzen_1797838750851.jpg",
+    "inStock": true,
+    "warranty": "36 мес.",
+    "specLine": "8 ядер / 16 потоков · 96MB 3D V-Cache · AM5",
+    "description": "Один из лучших игровых процессоров на рынке с увеличенным кэшем L3 и высокой энергоэффективностью."
+  },
+  {
+    "id": 104,
+    "name": "Intel Core i7-14700K",
+    "category": "Процессоры",
+    "brand": "Intel",
+    "priceKgs": 41200,
+    "image": "/media/images/comp_cpu_intel_1797838751849.jpg",
+    "inStock": true,
+    "warranty": "36 мес.",
+    "specLine": "20 ядер / 28 потоков · до 5.6 ГГц · LGA1700",
+    "description": "Универсальный процессор для тяжёлых вычислений, стриминга, программирования и современных игр."
+  },
+  {
+    "id": 105,
+    "name": "Kingston Fury Beast 32GB (2×16GB)",
+    "category": "ОЗУ",
+    "brand": "Kingston",
+    "priceKgs": 11800,
+    "image": "/media/images/comp_ram_ddr5_1797838752914.jpg",
+    "inStock": true,
+    "warranty": "60 мес.",
+    "specLine": "DDR5 · 6000 МГц · CL30 · EXPO/XMP",
+    "description": "Быстрый двухканальный комплект оперативной памяти DDR5 с низкими таймингами и алюминиевыми радиаторами."
+  },
+  {
+    "id": 106,
+    "name": "Samsung 990 Pro 2TB NVMe",
+    "category": "Накопители",
+    "brand": "Samsung",
+    "priceKgs": 16900,
+    "image": "/media/images/comp_ssd_nvme_1797838753151.jpg",
+    "inStock": true,
+    "warranty": "60 мес.",
+    "specLine": "M.2 2280 · PCIe 4.0 x4 · 7450 МБ/с",
+    "description": "Высокоскоростной SSD-накопитель для мгновенной загрузки операционной системы, проектов и игр."
+  },
+  {
+    "id": 107,
+    "name": "Комплект 75% Механика + Мышь",
+    "category": "Периферия",
+    "brand": "Polosin Select",
+    "priceKgs": 14500,
+    "image": "/media/images/component_desk_peripherals_1797838183942.jpg",
+    "inStock": true,
+    "warranty": "12 мес.",
+    "specLine": "Алюминиевый корпус · PBT кейкапы · 2.4 ГГц",
+    "description": "Строгий рабочий и игровой комплект: кастомная механическая клавиатура в корпусе из анодированного алюминия и лёгкая беспроводная мышь."
+  },
+  {
+    "id": 108,
+    "name": "Seasonic Focus GX-850 850W",
+    "category": "Питание",
+    "brand": "Seasonic",
+    "priceKgs": 15400,
+    "image": "/media/images/comp_psu_850w_1797838754150.jpg",
+    "inStock": true,
+    "warranty": "120 мес.",
+    "specLine": "850W · 80+ Gold · ATX 3.0 · Модульный",
+    "description": "Надёжный полностью модульный блок питания с разъёмом 12VHPWR и тихим полупассивным режимом вентилятора."
+  },
+  {
+    "id": 109,
+    "name": "Logitech G Pro X Superlight 2",
+    "category": "Периферия",
+    "brand": "Logitech",
+    "priceKgs": 12900,
+    "image": "/media/images/component_desk_peripherals_1797838183942.jpg",
+    "inStock": false,
+    "warranty": "24 мес.",
+    "specLine": "60 г · HERO 2 · 4000 Гц · USB-C",
+    "description": "Сверхлёгкая киберспортивная беспроводная мышь с гибридными переключателями и автономностью до 95 часов."
+  }
+]

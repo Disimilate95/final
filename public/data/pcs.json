@@ -1,0 +1,173 @@
+[
+  {
+    "id": 1,
+    "name": "GANSOR-1301880",
+    "category": "Игровой",
+    "image": "/media/images/pc_gansor_workstation_1797837587309.jpg",
+    "blueprintVariant": "obsidian",
+    "priceKgs": 135000,
+    "priceUsd": 1552,
+    "inStock": true,
+    "warranty": "24 мес.",
+    "description": "Сбалансированная сборка в матовом чёрном корпусе с закалённым стеклом и строгой укладкой кабелей для игр в 1440p и монтажа.",
+    "specs": {
+      "cpu": "Intel Core i7-12700K",
+      "gpu": "NVIDIA GeForce RTX 3080",
+      "ram": "32GB DDR5",
+      "storage": "1TB SSD NVMe",
+      "cooling": "Жидкостное"
+    }
+  },
+  {
+    "id": 2,
+    "name": "TopComp PG 71729704",
+    "category": "Компактный",
+    "image": "/media/images/pc_topcomp_compact_1797837587161.jpg",
+    "blueprintVariant": "graphite",
+    "priceKgs": 85000,
+    "priceUsd": 977,
+    "inStock": true,
+    "warranty": "24 мес.",
+    "description": "Компактная рабочая башня из графитового алюминия с перфорированной фронтальной панелью, тихим обдувом и запасом под апгрейд.",
+    "specs": {
+      "cpu": "Intel Core i7-12700K",
+      "gpu": "NVIDIA GeForce RTX 3060",
+      "ram": "16GB DDR5",
+      "storage": "512GB SSD NVMe",
+      "cooling": "Воздушное"
+    }
+  },
+  {
+    "id": 3,
+    "name": "Hard Comp Core i5",
+    "category": "Игровой",
+    "image": "/media/images/pc_hardcomp_white_1797837588225.jpg",
+    "blueprintVariant": "arctic",
+    "priceKgs": 105000,
+    "priceUsd": 1207,
+    "inStock": true,
+    "warranty": "24 мес.",
+    "description": "Светлая сборка Arctic White с оплетёнными кабелями, жидкостным охлаждением 240 мм и видеокартой RTX 4060 Ti для современных проектов.",
+    "specs": {
+      "cpu": "Intel Core i5-13400F",
+      "gpu": "NVIDIA GeForce RTX 4060 Ti",
+      "ram": "32GB DDR5",
+      "storage": "512GB SSD NVMe",
+      "cooling": "Жидкостное"
+    }
+  },
+  {
+    "id": 4,
+    "name": "Firestrike Core i9",
+    "category": "Флагман",
+    "image": "/media/images/pc_firestrike_flagship_1797837587739.jpg",
+    "blueprintVariant": "gunmetal",
+    "priceKgs": 380000,
+    "priceUsd": 4368,
+    "inStock": true,
+    "warranty": "36 мес.",
+    "description": "Флагманский Full-Tower корпус с фрезерованным металлом, тонированным стеклом и RTX 4090 для 4K-гейминга и 3D-рендеринга.",
+    "specs": {
+      "cpu": "Intel Core i9-13900K",
+      "gpu": "NVIDIA GeForce RTX 4090",
+      "ram": "64GB DDR5",
+      "storage": "2TB SSD NVMe",
+      "cooling": "Жидкостное"
+    }
+  },
+  {
+    "id": 5,
+    "name": "GIGABYTE Aorus",
+    "category": "Для работы",
+    "image": "/media/images/pc_aorus_creator_1797837588262.jpg",
+    "blueprintVariant": "titanium",
+    "priceKgs": 142000,
+    "priceUsd": 1632,
+    "inStock": true,
+    "warranty": "24 мес.",
+    "description": "Строгая станция для дизайна, видео и разработки в корпусе из шлифованного титана с тихой системой охлаждения.",
+    "specs": {
+      "cpu": "AMD Ryzen 7 7700X",
+      "gpu": "NVIDIA GeForce RTX 4060 Ti",
+      "ram": "16GB DDR5",
+      "storage": "1TB SSD NVMe",
+      "cooling": "Жидкостное"
+    }
+  },
+  {
+    "id": 6,
+    "name": "Robotcomp",
+    "category": "Базовый",
+    "image": "/media/images/pc_robotcomp_budget_1797838182099.jpg",
+    "blueprintVariant": "slate",
+    "priceKgs": 40000,
+    "priceUsd": 460,
+    "inStock": true,
+    "warranty": "12 мес.",
+    "description": "Доступный системный блок для учёбы, программирования, офисных задач и киберспортивных дисциплин в Full HD.",
+    "specs": {
+      "cpu": "Intel Core i3-13100F",
+      "gpu": "NVIDIA GeForce GTX 1060",
+      "ram": "16GB DDR4",
+      "storage": "512GB SSD",
+      "cooling": "Воздушное"
+    }
+  },
+  {
+    "id": 7,
+    "name": "Gamer — 1753",
+    "category": "Флагман",
+    "image": "/media/images/pc_gamer_1753_1797838182992.jpg",
+    "blueprintVariant": "obsidian",
+    "priceKgs": 245000,
+    "priceUsd": 2816,
+    "inStock": true,
+    "warranty": "36 мес.",
+    "description": "Производительная игровая платформа на Ryzen 9 7950X и RTX 4080 с быстрой памятью DDR5 и низкими температурами под нагрузкой.",
+    "specs": {
+      "cpu": "AMD Ryzen 9 7950X",
+      "gpu": "NVIDIA GeForce RTX 4080",
+      "ram": "32GB DDR5",
+      "storage": "1TB SSD NVMe",
+      "cooling": "Жидкостное"
+    }
+  },
+  {
+    "id": 8,
+    "name": "Зевс 3.0 V3",
+    "category": "Игровой",
+    "image": "/media/images/pc_zeus_v3_1797838183572.jpg",
+    "blueprintVariant": "cobalt",
+    "priceKgs": 175000,
+    "priceUsd": 2011,
+    "inStock": true,
+    "warranty": "24 мес.",
+    "description": "Универсальный игровой ПК среднего-высокого класса на Core i7-13700K и RTX 4070 Ti для плавного 2K и стриминга.",
+    "specs": {
+      "cpu": "Intel Core i7-13700K",
+      "gpu": "NVIDIA GeForce RTX 4070 Ti",
+      "ram": "32GB DDR5",
+      "storage": "1TB SSD NVMe",
+      "cooling": "Жидкостное"
+    }
+  },
+  {
+    "id": 9,
+    "name": "Lenovo Legion T7",
+    "category": "Для работы",
+    "image": "/media/images/pc_lenovo_legion_t7_1797838184427.jpg",
+    "blueprintVariant": "gunmetal",
+    "priceKgs": 885000,
+    "priceUsd": 10172,
+    "inStock": false,
+    "warranty": "36 мес.",
+    "description": "Рабочая станция экстремального класса для машинного обучения, симуляций и кинопроизводства с 256 ГБ ECC памяти.",
+    "specs": {
+      "cpu": "AMD Ryzen Threadripper PRO 5995WX",
+      "gpu": "NVIDIA GeForce RTX 5090 Ti",
+      "ram": "256GB DDR5 ECC",
+      "storage": "8TB SSD NVMe + 10TB HDD",
+      "cooling": "Кастомная жидкостная система"
+    }
+  }
+]

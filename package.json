@@ -1,0 +1,19 @@
+{
+  "name": "final",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --port=3000 --host=0.0.0.0",
+    "build": "vite build",
+    "preview": "vite preview",
+    "clean": "rm -rf dist server.js",
+    "lint": "node --check vite.config.js && node --check logic/api.js && node --check logic/validation.js && node --check logic/common.js && node --check logic/catalog.js && node --check logic/components.js && node --check logic/services.js && node --check logic/about.js && node --check logic/contacts.js"
+  },
+  "dependencies": {
+    "vite": "^8.3.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0"
+  }
+}

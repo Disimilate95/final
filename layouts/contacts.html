@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Контакты — Polosin Tech</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/styles/main.css" />
+    <link rel="stylesheet" href="/styles/animations.css" />
+  </head>
+  <body>
+    <header id="siteHeader"></header>
+
+    <main class="site-main page-enter">
+      <div class="container">
+        <div class="split-grid">
+          <div>
+            <p class="kicker">Обратная связь</p>
+            <h1 class="page-title">Контакты</h1>
+            <p class="page-subtitle" style="margin-top:12px;">
+              Задайте вопрос по сборке или ремонту ПК. Все поля проверяются регулярными выражениями в реальном времени.
+            </p>
+
+            <div class="contact-info-list">
+              <div><strong>Город:</strong> Кыргызстан, г. Токмок</div>
+              <div><strong>Телефон:</strong> <span class="mono">+996 559 646 063</span></div>
+              <div><strong>Почта:</strong> polosbekov_b@iuca.kg</div>
+            </div>
+          </div>
+
+          <section class="panel" id="contactFormCard">
+            <h2 style="font-size:20px;">Отправить сообщение</h2>
+            <form id="contactForm" class="form-stack" style="margin-top:20px;" novalidate>
+              <div>
+                <label for="cFio" class="field-label">ФИО *</label>
+                <input id="cFio" class="input" type="text" autocomplete="name" placeholder="Иванов Иван Иванович" />
+                <p class="field-error" id="cFioError"></p>
+              </div>
+              <div class="form-grid-2">
+                <div>
+                  <label for="cPhone" class="field-label">Номер телефона *</label>
+                  <input id="cPhone" class="input mono" type="tel" autocomplete="tel" placeholder="+996 559 646 063" />
+                  <p class="field-error" id="cPhoneError"></p>
+                </div>
+                <div>
+                  <label for="cEmail" class="field-label">Почта *</label>
+                  <input id="cEmail" class="input" type="email" autocomplete="email" placeholder="name@example.com" />
+                  <p class="field-error" id="cEmailError"></p>
+                </div>
+              </div>
+              <div>
+                <label for="cMessage" class="field-label">
+                  <span>Сообщение *</span>
+                  <span class="mono" id="msgCount">0 / 500</span>
+                </label>
+                <textarea id="cMessage" class="textarea" rows="4" placeholder="Опишите, какая сборка или услуга вам нужна..."></textarea>
+                <p class="field-error" id="cMessageError"></p>
+              </div>
+              <button type="submit" class="btn btn-primary btn-full btn-lg">Отправить сообщение</button>
+              <div class="success-banner" id="contactSuccess" style="display:none;">
+                ✓ Форма успешно отправлена и сохранена ниже.
+              </div>
+            </form>
+          </section>
+        </div>
+
+        <section class="inquiries-section" id="inquiriesSection" style="display:none;">
+          <h2 style="font-size:20px;">Отправленные обращения (<span id="inquiriesCount">0</span>)</h2>
+          <div class="inquiries-grid" id="inquiriesGrid"></div>
+        </section>
+      </div>
+    </main>
+
+    <footer id="siteFooter"></footer>
+
+    <script type="module" src="/logic/contacts.js"></script>
+  </body>
+</html>

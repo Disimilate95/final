@@ -1,0 +1,6 @@
+{
+  "name": "Polosin Tech — Каталог ПК",
+  "description": "Современный веб-сайт каталога компьютерных сборок с CRUD, интеграцией FakeStore API и локального JSON, услугами сервиса, валидацией форм на регулярных выражениях и плавными анимациями.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

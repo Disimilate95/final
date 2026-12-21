@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Polosin Tech — Каталог ПК и сервис</title>
+    <meta name="description" content="Современный каталог компьютерных сборок на HTML, CSS и JS с CRUD, локальным JSON API, живым курсом валют и валидацией форм." />
+    <meta property="og:title" content="Polosin Tech — Каталог ПК и сервис" />
+    <meta property="og:description" content="Современный каталог компьютерных сборок на HTML, CSS и JS с CRUD, локальным JSON API, живым курсом валют и валидацией форм." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/styles/main.css" />
+    <link rel="stylesheet" href="/styles/animations.css" />
+  </head>
+  <body>
+    <header id="siteHeader"></header>
+
+    <main class="site-main page-enter">
+      <!-- Hero Section -->
+      <section class="hero">
+        <div class="container">
+          <div class="hero-grid">
+            <div class="hero-copy">
+              <p class="kicker">Токмок · Кыргызстан</p>
+              <h1 class="hero-title">Индивидуальные сборки ПК с характером</h1>
+              <p class="hero-desc">
+                Каталог проверенных конфигураций для игр, разработки и 3D-графики. Добавляйте, редактируйте и сравнивайте сборки в реальном времени.
+              </p>
+              <div class="hero-actions">
+                <a href="#pc-catalog" class="btn btn-primary btn-lg">Смотреть каталог →</a>
+                <a href="/layouts/services.html" class="btn btn-outline btn-lg">Услуги сервиса</a>
+              </div>
+            </div>
+            <div class="hero-media">
+              <img src="/media/images/hero_pc_showcase_1797837587821.jpg" alt="Кастомная сборка ПК на рабочем столе" referrerpolicy="no-referrer" />
+            </div>
+          </div>
+
+          <div class="stats-strip">
+            <div>
+              <p class="stat-value" id="pcCountStat">9</p>
+              <p class="stat-label">Конфигураций с фото</p>
+            </div>
+            <div>
+              <p class="stat-value">12–36 мес.</p>
+              <p class="stat-label">Гарантия на сборки</p>
+            </div>
+            <div>
+              <p class="stat-value">1–2 дня</p>
+              <p class="stat-label">Сборка и стресс-тест</p>
+            </div>
+            <div>
+              <p class="stat-value">По всей КР</p>
+              <p class="stat-label">Доставка и проверка</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PC Catalog Section -->
+      <section id="pc-catalog" class="container" style="padding-top:12px;">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Каталог сборок</h2>
+            <p class="page-subtitle">
+              Нажмите на любую карточку для просмотра характеристик, редактирования или удаления.
+            </p>
+          </div>
+          <div class="header-actions">
+            <button type="button" class="btn btn-outline btn-sm" id="resetPcsBtn">Сбросить JSON</button>
+            <button type="button" class="btn btn-accent" id="addPcBtn">+ Добавить ПК</button>
+          </div>
+        </div>
+
+        <div class="toolbar">
+          <div class="segmented" id="pcTabs" role="tablist" aria-label="Категории ПК"></div>
+          <div class="search-controls">
+            <div class="search-wrap">
+              <span class="search-icon" aria-hidden="true">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              </span>
+              <input type="search" id="pcSearch" class="input input-search" placeholder="Поиск по названию, CPU, GPU..." />
+            </div>
+            <select id="pcSort" class="select select-toolbar" aria-label="Сортировка">
+              <option value="default">По умолчанию</option>
+              <option value="price-asc">Сначала дешевле</option>
+              <option value="price-desc">Сначала дороже</option>
+              <option value="name">По алфавиту</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="pcState"></div>
+        <div class="cards-grid" id="pcGallery"></div>
+      </section>
+    </main>
+
+    <footer id="siteFooter"></footer>
+
+    <!-- Detail Modal -->
+    <div class="modal-overlay" id="pcDetailModal" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+      <div class="modal-panel wide">
+        <div class="detail-grid">
+          <div class="detail-media">
+            <img id="detailImg" src="" alt="" referrerpolicy="no-referrer" />
+          </div>
+          <div class="detail-info">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;">
+              <div>
+                <p class="card-meta" id="detailMeta"></p>
+                <h2 id="detailTitle" style="margin-top:4px;font-size:24px;"></h2>
+              </div>
+              <button type="button" class="modal-close" data-close-modal aria-label="Закрыть">&times;</button>
+            </div>
+            <p id="detailDesc" style="margin-top:12px;font-size:14px;color:var(--ink-muted);line-height:1.55;"></p>
+            <div class="detail-price-row">
+              <span class="detail-price" id="detailPriceKgs"></span>
+              <span class="price-sub" id="detailPriceUsd"></span>
+            </div>
+            <dl class="spec-list" id="detailSpecs"></dl>
+            <div class="detail-actions">
+              <button type="button" class="btn btn-primary btn-full btn-lg" id="detailCartBtn">Добавить в корзину</button>
+              <div class="form-grid-2">
+                <button type="button" class="btn btn-outline" id="detailEditBtn">Изменить</button>
+                <button type="button" class="btn btn-danger-outline" id="detailDeleteBtn">Удалить</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Create / Edit Form Modal -->
+    <div class="modal-overlay" id="pcFormModal" role="dialog" aria-modal="true" aria-labelledby="pcFormTitle">
+      <div class="modal-panel modal-pad">
+        <div class="modal-head">
+          <div>
+            <h2 id="pcFormTitle" style="font-size:20px;">Добавить новую сборку ПК</h2>
+            <p class="card-meta" style="margin-top:4px;">Цена и ссылка на фото проверяются регулярными выражениями.</p>
+          </div>
+          <button type="button" class="modal-close" data-close-modal aria-label="Закрыть">&times;</button>
+        </div>
+
+        <form id="pcForm" class="form-stack" style="margin-top:20px;" novalidate>
+          <div class="form-grid-2">
+            <div>
+              <label for="pcName" class="field-label">Название сборки *</label>
+              <input id="pcName" class="input" type="text" placeholder="Например: GANSOR-1301880" />
+              <p class="field-error" id="pcNameError"></p>
+            </div>
+            <div>
+              <label for="pcPrice" class="field-label">Цена в сомах *</label>
+              <input id="pcPrice" class="input mono" type="text" inputmode="numeric" placeholder="125000" />
+              <p class="field-error" id="pcPriceError"></p>
+            </div>
+          </div>
+
+          <div class="form-grid-2">
+            <div>
+              <label for="pcCategory" class="field-label">Категория</label>
+              <select id="pcCategory" class="select">
+                <option value="Игровой">Игровой</option>
+                <option value="Флагман">Флагман</option>
+                <option value="Для работы">Для работы</option>
+                <option value="Компактный">Компактный</option>
+                <option value="Базовый">Базовый</option>
+              </select>
+            </div>
+            <div>
+              <label for="pcCooling" class="field-label">Охлаждение</label>
+              <select id="pcCooling" class="select">
+                <option value="Жидкостное">Жидкостное</option>
+                <option value="Воздушное">Воздушное</option>
+                <option value="Кастомная жидкостная система">Кастомная жидкостная система</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label for="pcImage" class="field-label">Ссылка на фото</label>
+            <input id="pcImage" class="input" type="text" placeholder="https://... или /media/images/..." />
+            <p class="field-error" id="pcImageError"></p>
+          </div>
+
+          <div class="form-grid-2">
+            <div>
+              <label for="pcCpu" class="field-label">Процессор *</label>
+              <input id="pcCpu" class="input" type="text" placeholder="Intel Core i7-13700K" />
+              <p class="field-error" id="pcCpuError"></p>
+            </div>
+            <div>
+              <label for="pcGpu" class="field-label">Видеокарта *</label>
+              <input id="pcGpu" class="input" type="text" placeholder="NVIDIA GeForce RTX 4070 Ti" />
+              <p class="field-error" id="pcGpuError"></p>
+            </div>
+            <div>
+              <label for="pcRam" class="field-label">ОЗУ *</label>
+              <input id="pcRam" class="input" type="text" placeholder="32GB DDR5" />
+              <p class="field-error" id="pcRamError"></p>
+            </div>
+            <div>
+              <label for="pcStorage" class="field-label">Накопитель *</label>
+              <input id="pcStorage" class="input" type="text" placeholder="1TB SSD NVMe" />
+              <p class="field-error" id="pcStorageError"></p>
+            </div>
+          </div>
+
+          <div class="form-grid-2">
+            <div>
+              <label for="pcWarranty" class="field-label">Гарантия</label>
+              <input id="pcWarranty" class="input" type="text" placeholder="24 мес." />
+            </div>
+            <div style="display:flex;align-items:flex-end;padding-bottom:10px;">
+              <label class="form-check">
+                <input id="pcStock" type="checkbox" checked />
+                <span>В наличии</span>
+              </label>
+            </div>
+          </div>
+
+          <div>
+            <label for="pcDesc" class="field-label">Описание</label>
+            <textarea id="pcDesc" class="textarea" rows="2" placeholder="Кратко о назначении сборки..."></textarea>
+          </div>
+
+          <div class="modal-actions">
+            <button type="button" class="btn btn-outline" data-close-modal>Отмена</button>
+            <button type="submit" class="btn btn-primary">Сохранить ПК</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <script type="module" src="/logic/catalog.js"></script>
+  </body>
+</html>

@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Услуги — Polosin Tech</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/styles/main.css" />
+    <link rel="stylesheet" href="/styles/animations.css" />
+  </head>
+  <body>
+    <header id="siteHeader"></header>
+
+    <main class="site-main page-enter">
+      <div class="container">
+        <div class="page-header">
+          <div>
+            <p class="kicker">Сервисный центр</p>
+            <h1 class="page-title">Услуги сборки, ремонта и обслуживания ПК</h1>
+            <p class="page-subtitle">
+              Список загружается из локального файла services.json. Нажмите «Оставить заявку», чтобы отправить форму с проверкой регулярными выражениями.
+            </p>
+          </div>
+        </div>
+
+        <div class="services-grid" id="servicesGrid"></div>
+      </div>
+    </main>
+
+    <footer id="siteFooter"></footer>
+
+    <div class="modal-overlay" id="serviceModal" role="dialog" aria-modal="true" aria-labelledby="serviceModalTitle">
+      <div class="modal-panel compact modal-pad">
+        <div class="modal-head">
+          <div>
+            <p class="kicker">Заявка на услугу</p>
+            <h2 id="serviceModalTitle" style="font-size:18px;margin-top:2px;"></h2>
+          </div>
+          <button type="button" class="modal-close" data-close-modal aria-label="Закрыть">&times;</button>
+        </div>
+
+        <form id="serviceForm" class="form-stack" style="margin-top:18px;" novalidate>
+          <div>
+            <label for="sFio" class="field-label">ФИО *</label>
+            <input id="sFio" class="input" type="text" placeholder="Иванов Иван Иванович" />
+            <p class="field-error" id="sFioError"></p>
+          </div>
+          <div>
+            <label for="sPhone" class="field-label">Телефон *</label>
+            <input id="sPhone" class="input mono" type="tel" placeholder="+996 559 646 063" />
+            <p class="field-error" id="sPhoneError"></p>
+          </div>
+          <div>
+            <label for="sEmail" class="field-label">Email *</label>
+            <input id="sEmail" class="input" type="email" placeholder="name@example.com" />
+            <p class="field-error" id="sEmailError"></p>
+          </div>
+          <div>
+            <label for="sComment" class="field-label">Комментарий</label>
+            <textarea id="sComment" class="textarea" rows="2" placeholder="Модель ПК или описание задачи..."></textarea>
+          </div>
+          <div class="modal-actions">
+            <button type="button" class="btn btn-outline" data-close-modal>Отмена</button>
+            <button type="submit" class="btn btn-primary">Отправить заявку</button>
+          </div>
+        </form>
+
+        <div id="serviceSuccess" style="display:none;text-align:center;padding:28px 8px;">
+          <h3>Заявка принята</h3>
+          <p style="margin-top:8px;font-size:14px;color:var(--ink-muted);">
+            Она также сохранена в списке обращений на странице «Контакты».
+          </p>
+          <button type="button" class="btn btn-primary" style="margin-top:20px;" data-close-modal>Готово</button>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="/logic/services.js"></script>
+  </body>
+</html>

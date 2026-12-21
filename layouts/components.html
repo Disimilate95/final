@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Комплектующие — Polosin Tech</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/styles/main.css" />
+    <link rel="stylesheet" href="/styles/animations.css" />
+  </head>
+  <body>
+    <header id="siteHeader"></header>
+
+    <main class="site-main page-enter">
+      <div class="container">
+        <div class="page-header">
+          <div>
+            <p class="kicker">Железо и периферия · JSON + курс API</p>
+            <h1 class="page-title">Комплектующие</h1>
+            <p class="page-subtitle">
+              Видеокарты, процессоры, память, SSD, блоки питания и периферия с реальными фото, CRUD и живым пересчётом валют USD/KGS.
+            </p>
+          </div>
+          <div class="header-actions">
+            <div class="segmented" aria-label="Выбор валюты">
+              <button type="button" class="seg-btn active" data-curr="KGS">СОМ</button>
+              <button type="button" class="seg-btn" data-curr="USD">USD</button>
+            </div>
+            <button type="button" class="btn btn-outline btn-sm" id="resetCompBtn">Сбросить JSON</button>
+            <button type="button" class="btn btn-accent" id="addCompBtn">+ Добавить деталь</button>
+          </div>
+        </div>
+
+        <div class="rate-bar">
+          <div id="rateText">Загрузка актуального курса...</div>
+          <button type="button" class="rate-refresh-btn" id="refreshRateBtn">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg>
+            <span>Обновить курс</span>
+          </button>
+        </div>
+
+        <div class="toolbar">
+          <div class="segmented" id="compTabs" role="tablist" aria-label="Категории комплектующих"></div>
+          <div class="search-controls">
+            <div class="search-wrap">
+              <span class="search-icon" aria-hidden="true">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              </span>
+              <input type="search" id="compSearch" class="input input-search" placeholder="Поиск по модели или бренду..." />
+            </div>
+            <select id="compSort" class="select select-toolbar" aria-label="Сортировка">
+              <option value="default">По умолчанию</option>
+              <option value="price-asc">Сначала дешевле</option>
+              <option value="price-desc">Сначала дороже</option>
+              <option value="name">По алфавиту</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="compState"></div>
+        <div class="cards-grid" id="compGallery"></div>
+      </div>
+    </main>
+
+    <footer id="siteFooter"></footer>
+
+    <!-- Detail Modal -->
+    <div class="modal-overlay" id="compDetailModal" role="dialog" aria-modal="true" aria-labelledby="compDetailTitle">
+      <div class="modal-panel wide">
+        <div class="detail-grid">
+          <div class="detail-media">
+            <img id="compDetailImg" src="" alt="" referrerpolicy="no-referrer" />
+          </div>
+          <div class="detail-info">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;">
+              <div>
+                <p class="card-meta" id="compDetailMeta"></p>
+                <h2 id="compDetailTitle" style="margin-top:4px;font-size:22px;"></h2>
+              </div>
+              <button type="button" class="modal-close" data-close-modal aria-label="Закрыть">&times;</button>
+            </div>
+            <p id="compDetailSpec" class="mono" style="margin-top:10px;font-size:12px;color:var(--accent);"></p>
+            <p id="compDetailDesc" style="margin-top:12px;font-size:14px;color:var(--ink-muted);line-height:1.55;"></p>
+            <div class="detail-price-row">
+              <span class="detail-price" id="compDetailPriceMain"></span>
+              <span class="price-sub" id="compDetailPriceSub"></span>
+            </div>
+            <p id="compDetailWarranty" class="card-meta" style="margin-top:8px;"></p>
+            <div class="detail-actions">
+              <button type="button" class="btn btn-primary btn-full btn-lg" id="compDetailCartBtn">Добавить в корзину</button>
+              <div class="form-grid-2">
+                <button type="button" class="btn btn-outline" id="compDetailEditBtn">Изменить</button>
+                <button type="button" class="btn btn-danger-outline" id="compDetailDeleteBtn">Удалить</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Form Modal -->
+    <div class="modal-overlay" id="compFormModal" role="dialog" aria-modal="true" aria-labelledby="compFormTitle">
+      <div class="modal-panel modal-pad">
+        <div class="modal-head">
+          <h2 id="compFormTitle" style="font-size:20px;">Добавить комплектующее</h2>
+          <button type="button" class="modal-close" data-close-modal aria-label="Закрыть">&times;</button>
+        </div>
+        <form id="compForm" class="form-stack" style="margin-top:20px;" novalidate>
+          <div>
+            <label for="cName" class="field-label">Название *</label>
+            <input id="cName" class="input" type="text" placeholder="Например: RTX 4070 Super 12GB" />
+          </div>
+          <div class="form-grid-2">
+            <div>
+              <label for="cBrand" class="field-label">Бренд</label>
+              <input id="cBrand" class="input" type="text" placeholder="NVIDIA / AMD / ASUS" />
+            </div>
+            <div>
+              <label for="cCategory" class="field-label">Категория</label>
+              <select id="cCategory" class="select">
+                <option value="Видеокарты">Видеокарты</option>
+                <option value="Процессоры">Процессоры</option>
+                <option value="ОЗУ">ОЗУ</option>
+                <option value="Накопители">Накопители</option>
+                <option value="Периферия">Периферия</option>
+                <option value="Питание">Питание</option>
+              </select>
+            </div>
+            <div>
+              <label for="cPrice" class="field-label">Цена (сом) *</label>
+              <input id="cPrice" class="input mono" type="text" inputmode="numeric" placeholder="45000" />
+            </div>
+            <div>
+              <label for="cWarranty" class="field-label">Гарантия</label>
+              <input id="cWarranty" class="input" type="text" placeholder="24 мес." />
+            </div>
+          </div>
+          <div>
+            <label for="cSpec" class="field-label">Короткие характеристики</label>
+            <input id="cSpec" class="input" type="text" placeholder="12GB GDDR6X · PCIe 4.0 · 220W" />
+          </div>
+          <div>
+            <label for="cImage" class="field-label">Ссылка на фото</label>
+            <input id="cImage" class="input" type="text" placeholder="https://... или /media/images/..." />
+          </div>
+          <div>
+            <label for="cDesc" class="field-label">Описание</label>
+            <textarea id="cDesc" class="textarea" rows="2"></textarea>
+          </div>
+          <label class="form-check">
+            <input id="cStock" type="checkbox" checked />
+            <span>В наличии</span>
+          </label>
+          <p class="field-error" id="compFormError"></p>
+          <div class="modal-actions">
+            <button type="button" class="btn btn-outline" data-close-modal>Отмена</button>
+            <button type="submit" class="btn btn-primary">Сохранить</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <script type="module" src="/logic/components.js"></script>
+  </body>
+</html>
